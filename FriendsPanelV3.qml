@@ -1966,6 +1966,7 @@ KeyboardPanel {
                                                         }
                                                         ChatMessageText {
                                                             id: messageText
+                                                            onLinkActivated: link => root.openSafeUrl(link)
                                                             width: parent.width
                                                             text: modelData.text || ""
                                                             visible: text !== ""
@@ -2538,6 +2539,7 @@ KeyboardPanel {
                                                     border.color: root.glassLine
                                                     ChatMessageText {
                                                         id: circleText
+                                                        onLinkActivated: link => root.openSafeUrl(link)
                                                         width: parent.width - Style.space(18)
                                                         anchors.centerIn: parent
                                                         text: circleTextMetrics.text
