@@ -1930,10 +1930,11 @@ KeyboardPanel {
 
                                         Repeater {
                                             id: messageRepeater
-                                            model: root.conversationMessages()
+                                            model: ChatMessageModel { messages: root.conversationMessages() }
                                             delegate: Item {
                                                 id: messageDelegate
-                                                required property var modelData
+                                                required property var messageRow
+                                                readonly property var modelData: messageRow
                                                 readonly property string messageKey: String(modelData.id || (modelData.timestamp + ":" + modelData.public_key + ":" + modelData.text))
                                                 readonly property bool searchTarget: String(modelData.id || "") === root.searchTargetMessageId
                                                 width: messageColumn.width
@@ -2519,8 +2520,10 @@ KeyboardPanel {
                                     spacing: Style.space(10)
 
                                     Repeater {
-                                        model: root.communityMessageItems
+                                        model: ChatMessageModel { messages: root.communityMessageItems }
                                         Row {
+                                            required property var messageRow
+                                            readonly property var modelData: messageRow
                                             width: parent.width
                                             spacing: Style.space(9)
                                             GlassAvatar { size: Style.space(34); emoji: modelData.avatar || "👾"; online: false }
